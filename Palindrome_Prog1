@@ -7,7 +7,7 @@ int main() {
 
 
     printf("Enter a word: ");
-    scanf("%99s", word);
+    scanf("%s", word);
 
 
     
