@@ -1,0 +1,64 @@
+#include <stdio.h>
+
+
+int main() {
+    char word[100];
+    int length, i;
+
+
+    printf("Enter a word: ");
+    scanf("%99s", word);
+
+
+    
+    length = 0;
+    while (word[length]) {
+        length++;
+    }
+
+
+    // Print the word forward
+    printf("Original word: ");
+    i = 0;
+    while (i < length) {
+        printf("%c", word[i]);
+        i++;
+    }
+    printf("\n");
+
+
+    // Print the word backward
+    printf("Reversed word: ");
+    i = length - 1;
+    while (i >= 0) {
+        printf("%c", word[i]);
+        i--;
+    }
+    printf("\n");
+
+
+    // Check palindrome using head and tail
+    int head = 0;
+    int tail = length - 1;
+    int palindrome = 1;
+
+
+    while (head < length / 2) {
+        if (word[head] != word[tail]) {
+            palindrome = 0;
+            break;
+        }
+        head++;
+        tail--;
+    }
+
+
+    if (palindrome) {
+        printf("Palindrome!\n");
+    } else {
+        printf("Not a palindrome!\n");
+    }
+
+
+    return 0;
+}
